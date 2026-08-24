@@ -1,1 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Santa Cruz Pet Watch - A community platform for lost and found pets in Santa Cruz de la Sierra."
+    >
+
+    <title>Santa Cruz Pet Watch</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                Santa Cruz Pet Watch
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#reports">Find a Pet</a>
+                <a href="#report-pet">Report a Pet</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <p class="hero-label">Community Pet Watch</p>
+
+                <h1>
+                    Help bring lost pets home.
+                </h1>
+
+                <p class="hero-text">
+                    Find and report lost and found pets across
+                    Santa Cruz de la Sierra.
+                </p>
+
+                <a href="#reports" class="button">
+                    View Pet Reports
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Pet Reports -->
+        <section id="reports" class="reports-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="section-label">Active Cases</p>
+
+                    <h2>Lost & Found Pets</h2>
+
+                    <p>
+                        Search active pet reports by status and neighborhood.
+                    </p>
+                </div>
+
+
+                <!-- Filters -->
+                <div class="filters" aria-label="Pet report filters">
+
+                    <div class="filter-group">
+                        <label for="status-filter">
+                            Status
+                        </label>
+
+                        <select id="status-filter">
+                            <option value="all">All Reports</option>
+                            <option value="Lost">Lost</option>
+                            <option value="Found">Found</option>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-group">
+                        <label for="area-filter">
+                            Neighborhood
+                        </label>
+
+                        <select id="area-filter">
+                            <option value="all">All Areas</option>
+                            <option value="Equipetrol">Equipetrol</option>
+                            <option value="Urubó">Urubó</option>
+                            <option value="Sirari">Sirari</option>
+                            <option value="Plan 3000">Plan 3000</option>
+                        </select>
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="clear-filters"
+                        class="button button-secondary"
+                    >
+                        Clear Filters
+                    </button>
+
+                </div>
+
+
+                <!-- Dynamic Pet Cards -->
+                <div
+                    id="pet-grid"
+                    class="pet-grid"
+                    aria-live="polite"
+                >
+                    <!-- JavaScript will generate pet cards here -->
+                </div>
+
+
+                <!-- Empty Results -->
+                <div
+                    id="empty-state"
+                    class="empty-state hidden"
+                >
+                    <h3>No pets found</h3>
+
+                    <p>
+                        Try changing your filters to see more reports.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Report a Pet -->
+        <section id="report-pet" class="report-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="section-label">Help the Community</p>
+
+                    <h2>Report a Pet</h2>
+
+                    <p>
+                        Report a lost or found pet so the community can help.
+                    </p>
+                </div>
+
+
+                <form id="pet-form" class="pet-form">
+
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label for="pet-status">
+                            Status
+                        </label>
+
+                        <select id="pet-status" name="status" required>
+                            <option value="">
+                                Select status
+                            </option>
+
+                            <option value="Lost">
+                                Lost
+                            </option>
+
+                            <option value="Found">
+                                Found
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <!-- Pet Name -->
+                    <div class="form-group">
+                        <label for="pet-name">
+                            Pet Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pet-name"
+                            name="petName"
+                            placeholder="Example: Max"
+                        >
+                    </div>
+
+
+                    <!-- Image URL -->
+                    <div class="form-group">
+                        <label for="pet-image">
+                            Image URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="pet-image"
+                            name="image"
+                            placeholder="https://example.com/pet.jpg"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Area -->
+                    <div class="form-group">
+                        <label for="pet-area">
+                            Neighborhood
+                        </label>
+
+                        <select id="pet-area" name="area" required>
+                            <option value="">
+                                Select neighborhood
+                            </option>
+
+                            <option value="Equipetrol">
+                                Equipetrol
+                            </option>
+
+                            <option value="Urubó">
+                                Urubó
+                            </option>
+
+                            <option value="Sirari">
+                                Sirari
+                            </option>
+
+                            <option value="Plan 3000">
+                                Plan 3000
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <!-- Contact -->
+                    <div class="form-group">
+                        <label for="pet-contact">
+                            Contact Information
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pet-contact"
+                            name="contact"
+                            placeholder="Phone or email"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="form-group form-group-full">
+                        <label for="pet-description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="pet-description"
+                            name="description"
+                            rows="5"
+                            placeholder="Describe the pet, where it was lost/found, collar, markings, etc."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-submit">
+                        <button type="submit" class="button">
+                            Submit Report
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; 2026 Santa Cruz Pet Watch.
+                Built for the Santa Cruz community.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
 
